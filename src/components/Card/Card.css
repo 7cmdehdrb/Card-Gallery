@@ -1,0 +1,201 @@
+:root {
+  --card-aspect: 0.686; /* YGO aspect ratio */
+  --card-radius: 4.55% / 3.5%;
+  --card-edge: hsl(47, 100%, 78%);
+  --card-back: hsl(205, 100%, 25%);
+  --card-glow: hsl(175, 100%, 90%);
+}
+
+.card {
+  width: 100%;
+  max-width: 350px;
+  margin: 0 auto;
+  transform: translate3d(0px, 0px, 0.01px);
+  z-index: calc(var(--card-scale, 1) * 2);
+  will-change: transform, visibility, z-index;
+  transform-style: preserve-3d;
+  outline: 1px solid transparent;
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1), filter 0.3s ease;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.card:not(.active):hover {
+  --card-scale: 1.05 !important;
+  --card-opacity: 0.5 !important;
+  --rotate-x: 5deg !important;
+  --rotate-y: -5deg !important;
+}
+
+.card.interacting {
+  z-index: calc(var(--card-scale, 1) * 120);
+  transition: none;
+}
+
+/* Detached Backdrop Overlay */
+.backdrop-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.85);
+  backdrop-filter: blur(5px);
+  z-index: 9990;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.8s ease-out;
+}
+
+.backdrop-overlay.visible {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.backdrop-overlay.shrinking {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* Card Layout Wrapper */
+.card-wrapper {
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  position: relative;
+}
+
+.card.card-expanded {
+  --card-scale: var(--expand-scale, 1.5) !important;
+  transform: translate3d(var(--expand-x, 0), var(--expand-y, 0), 200px) !important;
+  z-index: 99999 !important;
+  touch-action: none;
+}
+
+.card.card-shrinking {
+  --card-scale: 1 !important;
+  transform: translate3d(0px, 0px, 0.01px) !important;
+  z-index: 99999 !important;
+}
+
+.card.card-expanded:not(.card-shrinking) .card__rotator {
+  animation: spinCard 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card.card-expanded.card-shrinking .card__rotator {
+  animation: spinCardReverse 0.8s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+@keyframes spinCard {
+  0% { transform: rotateY(calc(var(--rotate-y, 0) - 720deg)) rotateX(var(--rotate-x, 0)); }
+  100% { transform: rotateY(var(--rotate-y, 0)) rotateX(var(--rotate-x, 0)); }
+}
+
+@keyframes spinCardReverse {
+  0% { transform: rotateY(var(--rotate-y, 0)) rotateX(var(--rotate-x, 0)); }
+  100% { transform: rotateY(calc(var(--rotate-y, 0) + 720deg)) rotateX(var(--rotate-x, 0)); }
+}
+
+.card__translater,
+.card__rotator {
+  display: grid;
+  perspective: 600px;
+  will-change: transform, box-shadow;
+  transform-origin: center;
+  transform-style: preserve-3d;
+}
+
+.card__translater {
+  position: relative;
+  transform: translate3d(var(--translate-x, 0), var(--translate-y, 0), calc(var(--card-scale, 1) * 150px)) scale(var(--card-scale, 1));
+  transition: transform 0.8s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.card__rotator {
+  transform: rotateY(var(--rotate-y, 0)) rotateX(var(--rotate-x, 0));
+  pointer-events: auto;
+  border: none;
+  background: transparent;
+  padding: 0;
+  appearance: none;
+  cursor: pointer;
+  transition: box-shadow 0.4s ease, opacity .33s ease-out;
+  box-shadow: 
+    0 0 3px -1px transparent, 
+    0 0 2px 1px transparent, 
+    0 0 5px 0px transparent,
+    0px 10px 20px -5px black, 
+    0 2px 15px -5px black,
+    0 0 20px 0px transparent;
+}
+
+.card.active .card__rotator {
+  box-shadow: 
+    0 0 3px -1px white, 
+    0 0 3px 1px var(--card-edge), 
+    0 0 12px 2px var(--card-glow), 
+    0px 10px 20px -5px black, 
+    0 0 40px -30px var(--card-glow), 
+    0 0 50px -20px var(--card-glow);
+  transition: box-shadow 0.1s ease-out;
+}
+
+.card__rotator * {
+  width: 100%;
+  display: grid;
+  grid-area: 1/1;
+  aspect-ratio: var(--card-aspect);
+  border-radius: var(--card-radius);
+  transform-style: preserve-3d;
+  overflow: hidden;
+}
+
+.card__back {
+  background-color: var(--card-back);
+  transform: rotateY(180deg) translateZ(1px);
+  backface-visibility: visible;
+}
+
+.card__front,
+.card__front * {
+  backface-visibility: hidden;
+}
+
+.card__front {
+  transform: translate3d(0px, 0px, 0.01px);
+}
+
+.card__front img {
+  height: 100%;
+  width: 100%;
+  object-fit: cover;
+  transition: filter 0.2s ease;
+}
+
+/* Base Shine Layer */
+.card__shine {
+  display: grid;
+  transform: translateZ(1px);
+  overflow: hidden;
+  z-index: 3;
+  background: transparent;
+  opacity: var(--card-opacity, 0);
+  mix-blend-mode: color-dodge;
+  transition: opacity 0.2s ease;
+}
+
+/* Glare Overlay */
+.card__glare {
+  transform: translateZ(1.41px);
+  overflow: hidden;
+  background-image: radial-gradient(
+    farthest-corner circle at var(--pointer-x, 50%) var(--pointer-y, 50%),
+    hsla(0, 0%, 100%, 0.8) 10%,
+    hsla(0, 0%, 100%, 0.65) 20%,
+    hsla(0, 0%, 0%, 0.5) 90%
+  );
+  opacity: var(--card-opacity, 0);
+  mix-blend-mode: overlay;
+  transition: opacity 0.2s ease;
+}

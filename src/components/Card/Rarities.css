@@ -1,0 +1,269 @@
+/* RARITIES.css */
+
+/* =========================================================
+   POKEMON RARITIES
+   ========================================================= */
+
+/* 1. Regular Holo */
+.card[data-rarity="holo"] .card__shine {
+  background-image: linear-gradient(115deg, transparent 20%, var(--card-glow) 36%, rgba(255, 255, 255, 0.5) 43%, transparent 45%, transparent 55%, var(--card-glow) 64%, rgba(255, 255, 255, 0.5) 70%, transparent 80%);
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  background-size: 300% 300%;
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--card-opacity) * 0.5);
+}
+
+/* 2. Reverse Holo */
+.card[data-rarity="reverse-holo"] .card__shine {
+  background-image: linear-gradient(115deg, transparent 20%, var(--card-glow) 36%, rgba(255, 255, 255, 0.5) 43%, transparent 45%, transparent 55%, var(--card-glow) 64%, rgba(255, 255, 255, 0.5) 70%, transparent 80%);
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  background-size: 300% 300%;
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--card-opacity) * 0.4);
+}
+.card[data-rarity="reverse-holo"] .card__front::after {
+  content: "";
+  position: absolute;
+  top: 10%; left: 10%; right: 10%; bottom: 45%;
+  box-shadow: inset 0 0 20px rgba(0,0,0,0.5);
+  pointer-events: none;
+}
+
+/* 3. Cosmos Holo */
+.card[data-rarity="cosmos"] .card__shine {
+  background-image: 
+    radial-gradient(circle at calc(var(--pointer-x) * 0.8) calc(var(--pointer-y) * 0.8), rgba(255,255,255,0.8), transparent 20%),
+    linear-gradient(45deg, hsl(0, 100%, 50%), hsl(60, 100%, 50%), hsl(120, 100%, 50%), hsl(180, 100%, 50%), hsl(240, 100%, 50%), hsl(300, 100%, 50%));
+  background-size: 150% 150%;
+  background-position: calc(var(--pointer-from-left) * 100%) calc(var(--pointer-from-top) * 100%);
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.8) contrast(1.5);
+  opacity: calc(var(--card-opacity) * 0.6);
+}
+
+/* 4. V-Regular */
+.card[data-rarity="v"] .card__shine {
+  background-image: repeating-linear-gradient( 45deg, hsla(283, 75%, 57%, 0.5) 0%, hsla(2, 70%, 47%, 0.5) 10%, hsla(123, 68%, 35%, 0.5) 20% );
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  background-size: 300% 300%;
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--card-opacity) * 0.5);
+}
+
+/* 5. V-MAX */
+.card[data-rarity="vmax"] .card__shine {
+  background-image: 
+    repeating-linear-gradient( -33deg, hsl(2, 70%, 47%) 0%, hsl(228, 60%, 64%) 10%, hsl(176, 55%, 39%) 20%, hsl(123, 68%, 35%) 30%, hsl(283, 75%, 57%) 40%, hsl(2, 70%, 47%) 50%),
+    radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(189, 76%, 77%, 0.6) 0%, hsla(147, 59%, 77%, 0.6) 25%, hsla(271, 55%, 69%, 0.6) 50%, hsla(355, 56%, 72%, 0.6) 75%);
+  background-blend-mode: difference, luminosity;
+  background-size: 1100% 1100%, 200% 200%;
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2), center;
+  mix-blend-mode: color-dodge;
+  filter: brightness(1.2) contrast(1.5);
+  opacity: calc(var(--card-opacity) * 0.6);
+}
+
+/* 6. V-STAR */
+.card[data-rarity="vstar"] .card__shine {
+  background-image: 
+    repeating-linear-gradient( 80deg, hsl(45, 100%, 75%) 0%, hsl(20, 100%, 60%) 10%, hsl(45, 100%, 75%) 20% ),
+    radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(60, 100%, 80%, 0.6) 0%, transparent 60%);
+  background-blend-mode: hard-light;
+  background-size: 400% 400%;
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--card-opacity) * 0.5);
+}
+
+/* 7. Secret Rare (Pokemon) */
+.card[data-rarity="secret"] .card__shine {
+  background-image: 
+    conic-gradient(from 0deg, hsl(0, 100%, 50%), hsl(60, 100%, 50%), hsl(120, 100%, 50%), hsl(180, 100%, 50%), hsl(240, 100%, 50%), hsl(300, 100%, 50%), hsl(0, 100%, 50%)),
+    radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(150, 0%, 0%, 0.98) 10%, hsla(0, 0%, 95%, 0.15) 90%);
+  background-blend-mode: soft-light;
+  background-size: 200% 200%;
+  background-position: center center;
+  mix-blend-mode: color-dodge;
+  filter: brightness(1.1) contrast(1.5);
+  opacity: calc(var(--card-opacity) * 0.4);
+}
+
+/* 8. Amazing Rare */
+.card[data-rarity="amazing"] .card__shine {
+  background-image: repeating-conic-gradient(hsl(0, 100%, 60%) 0%, hsl(120, 100%, 60%) 5%, hsl(240, 100%, 60%) 10%, hsl(0, 100%, 60%) 15%);
+  background-size: 300% 300%;
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  mix-blend-mode: overlay;
+  opacity: calc(var(--card-opacity) * 0.6);
+}
+
+/* 9. Radiant Holo */
+.card[data-rarity="radiant"] .card__shine {
+  background-image: repeating-linear-gradient( 90deg, hsla(283, 75%, 57%, 0.8) 0%, hsla(2, 70%, 47%, 0.8) 20%, hsla(123, 68%, 35%, 0.8) 40%, hsla(283, 75%, 57%, 0.8) 60% );
+  background-size: 400% 400%;
+  background-position: calc(var(--pointer-x) * 3) calc(var(--pointer-y) * 3);
+  mix-blend-mode: hard-light;
+  opacity: calc(var(--card-opacity) * 0.6);
+}
+
+/* 10. Rainbow Holo */
+.card[data-rarity="rainbow"] .card__front img {
+  filter: contrast(0.8) brightness(1.1) saturate(0.8);
+}
+.card[data-rarity="rainbow"] .card__shine {
+  background-image: linear-gradient(135deg, hsl(0, 100%, 50%), hsl(60, 100%, 50%), hsl(120, 100%, 50%), hsl(180, 100%, 50%), hsl(240, 100%, 50%), hsl(300, 100%, 50%), hsl(0, 100%, 50%));
+  background-size: 200% 200%;
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--card-opacity) * 0.5);
+}
+
+/* 11. Trainer Gallery */
+.card[data-rarity="trainer-gallery"] .card__shine {
+  background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), hsla(45, 100%, 80%, 0.8) 0%, transparent 60%);
+  mix-blend-mode: overlay;
+  filter: brightness(1.2) contrast(1.5);
+  opacity: calc(var(--card-opacity) * 0.7);
+}
+
+/* 12. Shiny Rare */
+.card[data-rarity="shiny"] .card__shine {
+  background-image: 
+    radial-gradient(circle at calc(var(--pointer-x) * 0.5) calc(var(--pointer-y) * 0.5), rgba(255, 255, 255, 0.9) 0%, transparent 10%),
+    radial-gradient(circle at calc(var(--pointer-x) * 1.5) calc(var(--pointer-y) * 0.2), rgba(255, 255, 255, 0.8) 0%, transparent 8%);
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--card-opacity) * 0.6);
+}
+
+
+/* =========================================================
+   YU-GI-OH! & TCG RARITIES
+   ========================================================= */
+
+/* YGO: Secret Rare (Diagonal foil lines & high sparkle) */
+.card[data-rarity="ygo-secret"] .card__shine {
+  background-image: 
+    repeating-linear-gradient(
+      -45deg,
+      transparent 0%,
+      transparent 2%,
+      rgba(255, 255, 255, 0.4) 2.5%,
+      transparent 3%,
+      rgba(255, 255, 255, 0.1) 4%,
+      transparent 4.5%
+    ),
+    linear-gradient(
+      135deg,
+      hsl(0, 100%, 60%) 0%,
+      hsl(60, 100%, 60%) 20%,
+      hsl(120, 100%, 60%) 40%,
+      hsl(180, 100%, 60%) 60%,
+      hsl(240, 100%, 60%) 80%,
+      hsl(300, 100%, 60%) 100%
+    );
+  background-size: 150% 150%;
+  background-position: calc(var(--pointer-x) * 1.5) calc(var(--pointer-y) * 1.5);
+  mix-blend-mode: color-dodge;
+  filter: brightness(0.9) contrast(1.6);
+  opacity: calc(var(--card-opacity) * 0.5);
+}
+
+.card[data-rarity="ygo-secret"] .card__glare {
+  background-image: radial-gradient(farthest-corner circle at var(--pointer-x) var(--pointer-y), rgba(255,255,255,0.8) 0%, transparent 60%);
+  mix-blend-mode: overlay;
+  opacity: calc(var(--card-opacity) * 0.5);
+}
+
+/* YGO: Ultimate Rare (Embossed & Dark Metallic) */
+.card[data-rarity="ygo-ultimate"] .card__front {
+  filter: drop-shadow(0px 0px 1px rgba(0,0,0,0.8)) brightness(0.9) contrast(1.2);
+}
+
+.card[data-rarity="ygo-ultimate"] .card__shine {
+  background-image: linear-gradient(
+    45deg,
+    rgba(255, 215, 0, 0.1) 0%,
+    rgba(255, 215, 0, 0.4) 30%,
+    rgba(255, 255, 255, 0.8) 50%,
+    rgba(255, 215, 0, 0.4) 70%,
+    rgba(255, 215, 0, 0.1) 100%
+  );
+  background-size: 250% 250%;
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  mix-blend-mode: hard-light;
+  opacity: calc(var(--card-opacity) * 0.5);
+}
+
+/* YGO: Ghost Rare (Pale/Whiteout shifting to color) */
+.card[data-rarity="ygo-ghost"] .card__front img {
+  filter: grayscale(80%) brightness(1.5) contrast(0.8);
+  transition: filter 0.2s ease;
+}
+
+.card[data-rarity="ygo-ghost"].active .card__front img {
+  filter: grayscale(calc(80% - (var(--pointer-from-center) * 80%))) 
+          brightness(calc(1.5 - (var(--pointer-from-center) * 0.5)))
+          contrast(calc(0.8 + (var(--pointer-from-center) * 0.7)));
+}
+
+.card[data-rarity="ygo-ghost"] .card__shine {
+  background-image: linear-gradient(
+    115deg,
+    hsla(0, 100%, 70%, 0.6) 0%,
+    hsla(60, 100%, 70%, 0.6) 20%,
+    hsla(120, 100%, 70%, 0.6) 40%,
+    hsla(180, 100%, 70%, 0.6) 60%,
+    hsla(240, 100%, 70%, 0.6) 80%,
+    hsla(300, 100%, 70%, 0.6) 100%
+  );
+  background-size: 300% 300%;
+  background-position: calc(var(--pointer-x) * 3) calc(var(--pointer-y) * 3);
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--card-opacity) * var(--pointer-from-center) * 1.2);
+}
+
+/* YGO: Prismatic Secret Rare (Horizontal/Vertical grid) */
+.card[data-rarity="ygo-prismatic"] .card__shine {
+  background-image: 
+    repeating-linear-gradient(0deg, transparent 0%, rgba(255, 255, 255, 0.4) 1%, transparent 2%),
+    repeating-linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.4) 1%, transparent 2%),
+    linear-gradient(135deg, hsl(0, 100%, 60%) 0%, hsl(60, 100%, 60%) 20%, hsl(120, 100%, 60%) 40%, hsl(180, 100%, 60%) 60%, hsl(240, 100%, 60%) 80%, hsl(300, 100%, 60%) 100%);
+  background-size: 15% 15%, 15% 15%, 200% 200%;
+  background-position: center, center, calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  mix-blend-mode: color-dodge;
+  filter: brightness(1.2) contrast(1.5);
+  opacity: calc(var(--card-opacity) * 0.4);
+}
+
+/* YGO: Gold Rare (Gold border tint + metallic shine) */
+.card[data-rarity="ygo-gold"] .card__front::after {
+  content: "";
+  position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  box-shadow: inset 0 0 15px 5px rgba(255, 215, 0, 0.8);
+  pointer-events: none;
+  mix-blend-mode: overlay;
+}
+.card[data-rarity="ygo-gold"] .card__shine {
+  background-image: linear-gradient(135deg, rgba(255,215,0,0) 20%, rgba(255,215,0,0.5) 50%, rgba(255,215,0,0) 80%);
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  background-size: 200% 200%;
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--card-opacity) * 0.6);
+}
+
+/* MTG: Traditional Foil (Rainbow sheen over entire card) */
+.card[data-rarity="mtg-foil"] .card__shine {
+  background-image: linear-gradient(115deg, 
+    hsla(0, 100%, 50%, 0.5) 0%, 
+    hsla(60, 100%, 50%, 0.5) 15%, 
+    hsla(120, 100%, 50%, 0.5) 30%, 
+    hsla(180, 100%, 50%, 0.5) 45%, 
+    hsla(240, 100%, 50%, 0.5) 60%, 
+    hsla(300, 100%, 50%, 0.5) 75%, 
+    hsla(360, 100%, 50%, 0.5) 100%);
+  background-size: 300% 300%;
+  background-position: calc(var(--pointer-x) * 2) calc(var(--pointer-y) * 2);
+  mix-blend-mode: color-dodge;
+  opacity: calc(var(--card-opacity) * 0.4);
+}
