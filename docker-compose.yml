@@ -1,11 +1,11 @@
 version: '3.8'
 
 services:
-  card-gallery:
+  Card-Gallery:
     build:
       context: .
       dockerfile: Dockerfile
-    container_name: card-gallery
+    container_name: Card-Gallery
     ports:
       - "8092:80" # Maps host port 8092 to container port 80
     restart: unless-stopped
