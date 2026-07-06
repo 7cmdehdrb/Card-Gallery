@@ -32,17 +32,17 @@ function App() {
         let parsed = JSON.parse(savedCards);
         // Retrofit legacy saves to ensure defaults are undeletable
         parsed = parsed.map(c => {
-          if (c.isUndeletable === undefined && DEFAULT_CARDS.includes(c.name)) {
+          if (DEFAULT_CARDS.includes(c.name)) {
             return { ...c, isUndeletable: true };
           }
-          return c;
+          return { ...c, isUndeletable: false };
         });
         setCards(parsed);
       } else {
         const loadedCards = await Promise.all(
           DEFAULT_CARDS.map(async (name) => {
-            const url = await fetchYgoCard(name);
-            return { name, url, isUndeletable: true };
+            const urls = await fetchYgoCard(name);
+            return { name, url: urls[0], isUndeletable: true };
           })
         );
         setCards(loadedCards);
@@ -76,6 +76,24 @@ function App() {
   const removeCard = (index) => {
     const newCards = [...cards];
     newCards.splice(index, 1);
+    saveCards(newCards);
+  };
+
+  const moveCardLeft = (index) => {
+    if (index === 0) return;
+    const newCards = [...cards];
+    const temp = newCards[index - 1];
+    newCards[index - 1] = newCards[index];
+    newCards[index] = temp;
+    saveCards(newCards);
+  };
+
+  const moveCardRight = (index) => {
+    if (index === cards.length - 1) return;
+    const newCards = [...cards];
+    const temp = newCards[index + 1];
+    newCards[index + 1] = newCards[index];
+    newCards[index] = temp;
     saveCards(newCards);
   };
 
@@ -158,15 +176,35 @@ function App() {
             {cards.map((c, i) => (
               <div key={`${c.name}-${i}`} className="grid-item">
                 <div className="card-container">
-                  {!c.isUndeletable && (
+                  <div className="card-controls-overlay">
                     <button 
-                      className="delete-btn" 
-                      onClick={() => removeCard(i)}
-                      aria-label="Remove card"
+                      className="control-btn move-btn" 
+                      onClick={(e) => { e.stopPropagation(); moveCardLeft(i); }}
+                      disabled={i === 0}
+                      aria-label="Move left"
                     >
-                      &times;
+                      &#8592;
                     </button>
-                  )}
+                    {!c.isUndeletable ? (
+                      <button 
+                        className="control-btn delete-btn-new" 
+                        onClick={(e) => { e.stopPropagation(); removeCard(i); }}
+                        aria-label="Remove card"
+                      >
+                        &times;
+                      </button>
+                    ) : (
+                      <div className="control-placeholder"></div>
+                    )}
+                    <button 
+                      className="control-btn move-btn" 
+                      onClick={(e) => { e.stopPropagation(); moveCardRight(i); }}
+                      disabled={i === cards.length - 1}
+                      aria-label="Move right"
+                    >
+                      &#8594;
+                    </button>
+                  </div>
                   <Card 
                     frontImage={c.url} 
                     backImage="/yugioh-back.jpg" 

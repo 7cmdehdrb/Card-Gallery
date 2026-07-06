@@ -207,30 +207,64 @@
   max-width: 350px;
 }
 
-.delete-btn {
+.card-controls-overlay {
   position: absolute;
-  top: -15px;
-  right: -15px;
-  width: 35px;
-  height: 35px;
+  bottom: -45px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.8rem;
+  z-index: 10;
+  background: rgba(20, 20, 20, 0.85);
+  padding: 0.4rem 0.8rem;
+  border-radius: 20px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.5);
+}
+
+.control-btn {
+  width: 32px;
+  height: 32px;
   border-radius: 50%;
-  background: #ff4e50;
+  border: none;
   color: white;
-  border: 2px solid #222;
-  font-size: 1.2rem;
+  font-size: 1.1rem;
   font-weight: bold;
   cursor: pointer;
-  z-index: 10;
   display: flex;
   justify-content: center;
   align-items: center;
   transition: transform 0.2s, background 0.2s;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.5);
 }
 
-.delete-btn:hover {
-  transform: scale(1.1);
+.control-btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.control-btn:not(:disabled):hover {
+  transform: scale(1.15);
+}
+
+.move-btn {
+  background: #3a7bd5;
+}
+
+.move-btn:not(:disabled):hover {
+  background: #3a6073;
+}
+
+.delete-btn-new {
+  background: #ff4e50;
+  font-size: 1.3rem;
+}
+
+.delete-btn-new:not(:disabled):hover {
   background: #d43f40;
+}
+
+.control-placeholder {
+  width: 32px;
+  height: 32px;
 }
 
 /* Mobile Responsiveness */
@@ -254,12 +288,19 @@
   .card-grid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1rem;
+    row-gap: 3rem; /* Extra space for bottom controls */
   }
-  .delete-btn {
-    width: 30px;
-    height: 30px;
-    font-size: 1rem;
-    top: -10px;
-    right: -10px;
+  .card-controls-overlay {
+    gap: 0.4rem;
+    padding: 0.3rem 0.6rem;
+    bottom: -38px;
+  }
+  .control-btn, .control-placeholder {
+    width: 28px;
+    height: 28px;
+    font-size: 0.9rem;
+  }
+  .delete-btn-new {
+    font-size: 1.1rem;
   }
 }

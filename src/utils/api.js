@@ -7,10 +7,10 @@ export async function fetchYgoCard(cardName) {
       throw new Error(`API request failed: ${response.status}`);
     }
     const json = await response.json();
-    return json.data[0].card_images[0].image_url;
+    return json.data[0].card_images.map(img => img.image_url);
   } catch (error) {
     console.error("Error fetching YGO card:", error);
-    return null;
+    return [];
   }
 }
 
@@ -24,11 +24,13 @@ export async function searchYgoCards(keyword) {
       throw new Error(`API request failed: ${response.status}`);
     }
     const json = await response.json();
-    return json.data.slice(0, 50).map(card => ({
-      id: card.id,
-      name: card.name,
-      url: card.card_images[0].image_url
-    }));
+    return json.data.slice(0, 50).flatMap(card => 
+      card.card_images.map((img, index) => ({
+        id: img.id,
+        name: card.card_images.length > 1 ? `${card.name} (Art ${index + 1})` : card.name,
+        url: img.image_url
+      }))
+    );
   } catch (error) {
     console.error("Error searching YGO cards:", error);
     return [];
